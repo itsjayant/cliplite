@@ -1,0 +1,12 @@
+{
+    "name": "cliplite",
+    "private": true,
+    "version": "0.1.0",
+    "scripts": {
+        "build": "npm --prefix web run build",
+        "dev:web": "npm --prefix web run dev",
+        "build:web": "npm --prefix web run build",
+        "emulators": "firebase emulators:start --only hosting,firestore,storage,auth",
+        "deploy": "npm run build && firebase deploy --only hosting"
+    }
+}

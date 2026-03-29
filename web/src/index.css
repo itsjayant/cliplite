@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ── Design tokens ──────────────────────────────────────────── */
+:root {
+  /* Fonts */
+  --font-sans: 'Inter', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  /* Accent */
+  --accent: #6366f1;
+  --accent-hover: #4f46e5;
+  --accent-soft: rgba(99, 102, 241, 0.1);
+  --accent-soft-border: rgba(99, 102, 241, 0.35);
+  --accent-glow: rgba(99, 102, 241, 0.28);
+
+  /* Status */
+  --success: #10b981;
+
+  /* Neutrals */
+  --text-strong: #0f1117;
+  --text-muted: #6b7280;
+
+  /* Glass surfaces */
+  --glass-bg: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(99, 102, 241, 0.12);
+  --glass-hover: rgba(255, 255, 255, 0.72);
+  --surface-raised: rgba(255, 255, 255, 0.9);
+
+  /* Typography */
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  color: var(--text-strong);
+}
+
+/* ── Reset ──────────────────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+/* ── Background — animated mesh gradient ───────────────────── */
+body {
+  min-height: 100dvh;
+  background-color: #f0f1ff;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 20% -10%, rgba(163, 165, 255, 0.45) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 0%, rgba(196, 181, 253, 0.35) 0%, transparent 55%),
+    radial-gradient(ellipse 50% 60% at 0% 80%, rgba(167, 243, 208, 0.3) 0%, transparent 50%),
+    radial-gradient(ellipse 70% 50% at 100% 90%, rgba(254, 215, 170, 0.3) 0%, transparent 50%);
+  animation: meshShift 20s ease-in-out infinite alternate;
+}
+
+@keyframes meshShift {
+  0% {
+    background-position: 0% 0%, 100% 0%, 0% 100%, 100% 100%;
+  }
+
+  100% {
+    background-position: 5% 5%, 95% 5%, 5% 95%, 95% 95%;
+  }
+}
+
+/* ── Root container ─────────────────────────────────────────── */
+#root {
+  min-height: 100dvh;
+}
+
+/* ── Base elements ──────────────────────────────────────────── */
+h1,
+h2,
+h3 {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  color: var(--text-strong);
+  margin: 0;
+}
+
+p {
+  margin: 0;
+}
+
+pre,
+code,
+.textarea {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--accent);
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* ── Scrollbar styling ──────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--glass-border);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 102, 241, .3);
+}
